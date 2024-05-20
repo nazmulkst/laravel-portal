@@ -27,9 +27,11 @@
                                     <td><?= $user->email ?></td>
                                     <td><?= $user->role ?></td>
                                     <td>
+                                        @if (auth()->user()->role == 'admin')
                                         <a class="btn btn-danger mt-3" href="{{ Url('/admin/user/delete', $user->id) }}"><i
                                                 class="fas fa-trash fa-fw"></i>Delete</a>
-                                                <a class="btn btn-info mt-3" href="{{ Url('/admin/user/edit', $user->id) }}"><i
+                                        @endif
+                                        <a class="btn btn-info mt-3" href="{{ Url('/admin/user/edit', $user->id) }}"><i
                                                     class="fas fa-pen fa-fw"></i>Edit</a>
                                     </td>
                                 </tr>

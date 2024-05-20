@@ -15,6 +15,30 @@
                     <x-nav-link :href="route('admin')" :active="request()->routeIs('admin')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <nav class="mt-2">
+                        <ul class="navbar navbar-expand-lg bg-body-tertiary" data-widget="treeview" role="menu" data-accordion="false">
+                            @if (auth()->user()->role == 'supplier')
+                            <li class="nav-item">
+                                <a href="{{ url('admin/user/profile/') }}" class="dropdown-item">
+                                        My Profile</a>
+                            </li>
+                            @else
+                            <li class="nav-item">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    User
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{{ url('admin/user/index/') }}" class="dropdown-item">
+                                    Get All User</a></li>
+                                    <li><a href="{{ url('admin/user/create') }}" class="dropdown-item">
+                                    Add New User</a></li>
+                                    <li><a href="{{ url('admin/user/profile/') }}" class="dropdown-item">
+                                    My Profile</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        @endif
+                    </nav>
                 </div>
             </div>
 

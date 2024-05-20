@@ -25,8 +25,15 @@ class UserController extends Controller
         return $roles;
     }
     public function index(){
-        $userList = User::where('id', '!=', Auth::user()->id)->orderBy('id', 'DESC')->get();
         $role = Auth::user()->role;
+        $userId = Auth::user()->id;
+        if($role == 'admin')
+            $userList = User::where('id', '!=', $userId)->orderBy('id', 'DESC')->get();
+        else if($role == 'dealer')
+            $userList = User::where('parent_id', '=', $userId)->orderBy('id', 'DESC')->get();
+        else
+            $userList = [];
+
         $roles = $this->getRoles($role);
 
         return view('admin.user.index', compact('userList', 'roles'));
@@ -69,6 +76,10 @@ class UserController extends Controller
         $currentUser = Auth::user();
         $user = User::where('id', $id)->first();
         if ($id != 1 && $currentUser->id == 1) {
+            if($currentUser->role == 'admin'){
+                $childUser = User::where('parent_id', '=', $id);
+                $childUser->delete();
+            }
             $user->delete();
         }
         return redirect('/admin/user/index');

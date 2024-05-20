@@ -34,5 +34,7 @@
                 {{ $slot }}
             </main>
         </div>
+        <!-- Add JS File -->
+        <script src="{{ asset('assets/bootstrap/js/bootstrap.min,js') }}"></script>
     </body>
 </html>
