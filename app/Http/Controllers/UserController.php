@@ -40,29 +40,41 @@ class UserController extends Controller
     }
 
     public function create(){
-        $userList = User::where('id', '!=', Auth::user()->id)->orderBy('id', 'DESC')->get();
+        // $userList = User::where('id', '!=', Auth::user()->id)->orderBy('id', 'DESC')->get();
+        $dealerList = User::select('id', 'name', 'parent_id')->where('role', 'dealer')->get();
         $role = Auth::user()->role;
         $roles = $this->getRoles($role);
-        return view('admin.user.create', compact('userList', 'roles'));
+        return view('admin.user.create', compact('dealerList', 'roles'));
     }
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'role' => ['required', 'string'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-        ]);
         $role = Auth::user()->role;
         $roles = $this->getRoles($role);
+
+        if($request->role == 'supplier' && $role == 'admin'){
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+                'role' => ['required', 'string'],
+                'parent_id' => ['required', 'int'],
+                'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            ]);
+        } else {
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+                'role' => ['required', 'string'],
+                'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            ]);
+        }
 
         if (in_array($request->role, $roles)) {
             $user = User::create([
                 'name' => $request->name,
                 'email' => $request->email,
                 'role' => $request->role,
-                'parent_id' => Auth::user()->id,
+                'parent_id' => $request->parent_id ? $request->parent_id : Auth::user()->id,
                 'password' => Hash::make($request->password),
             ]);
         }
@@ -73,13 +85,12 @@ class UserController extends Controller
 
     public function delete($id)
     {
-        $currentUser = Auth::user();
+        // $currentUser = Auth::user();
         $user = User::where('id', $id)->first();
-        if ($id != 1 && $currentUser->id == 1) {
-            if($currentUser->role == 'admin'){
-                $childUser = User::where('parent_id', '=', $id);
-                $childUser->delete();
-            }
+        if ($id != 1) {
+                $childUser = User::where('parent_id', '=', $id)->where('role', '=', 'supplier');
+                if($childUser->count() > 0)
+                    $childUser->delete();
             $user->delete();
         }
         return redirect('/admin/user/index');

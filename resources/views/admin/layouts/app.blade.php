@@ -35,6 +35,7 @@
             </main>
         </div>
         <!-- Add JS File -->
+        <script src="{{ asset('assets/jquery/js/jquery.min.js') }}"></script>
         <script src="{{ asset('assets/bootstrap/js/bootstrap.min,js') }}"></script>
     </body>
 </html>

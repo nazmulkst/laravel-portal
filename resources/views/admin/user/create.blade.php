@@ -1,65 +1,90 @@
 <x-app-layout>
-    <div style="margin: auto;" class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-        <form method="POST" action="{{ url('admin/user/store') }}">
-            @csrf
-
-            <!-- Name -->
-            <div>
-                <x-input-label for="name" :value="__('Name')" />
-                <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-                <x-input-error :messages="$errors->get('name')" class="mt-2" />
+    <div class="container">
+        <div class="row">
+            <!-- left column -->
+            <div class="col-md-12">
+                <!-- jquery validation -->
+                <div class="card card-primary">
+                    <div class="card-header">
+                        <h3 class="card-title">Create New User</h3>
+                    </div>
+                    @if ($errors->any())
+                        <ul class="mt-3">
+                            @foreach ($errors->all() as $error)
+                                <li class="text-danger">{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form id="createForm" method="POST" action="{{ Url('/admin/user/store') }}">
+                        @csrf
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label for="name">User Name</label>
+                                <input type="text" name="name" class="form-control" id="name" placeholder="User Name">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">User Email</label>
+                                <input type="email" name="email" class="form-control" id="email" placeholder="User Email">
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Role</label>
+                                <select name="role" class="form-control">
+                                    <option value="">--Choose one--</option>
+                                    @foreach ($roles as $role)
+                                        <option value="{{ $role }}">{{ $role }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            @if ($dealerList->count() > 0 && auth()->user()->role == 'admin')
+                            <div class="form-group parent-user">
+                                <label for="parent_id">Parent User</label>
+                                <select name="parent_id" class="form-control">
+                                    <option value="">--Choose one--</option>
+                                    @foreach ($dealerList as $dealer)
+                                        <option value="{{ $dealer->id }}">{{ $dealer->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            @endif
+                            <div class="form-group">
+                                <label for="name">Password</label>
+                                <input type="password" name="password" class="form-control" id="password"
+                                    placeholder="User Password">
+                            </div>
+                            <div class="form-group">
+                                <label for="password_confirmation">Confirm Password</label>
+                                <input type="password" name="password_confirmation" class="form-control"
+                                    id="password_confirmation" placeholder="Confirm Password">
+                            </div>
+                        </div>
+                        <!-- /.card-body -->
+                        <div class="card-footer">
+                            <input type="submit" class="btn btn-primary" value="Save">
+                        </div>
+                    </form>
+                </div>
+                <!-- /.card -->
             </div>
+            <!--/.col (left) -->
+            <!-- right column -->
+            <div class="col-md-6">
 
-            <!-- Email Address -->
-            <div class="mt-4">
-                <x-input-label for="email" :value="__('Email')" />
-                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-                <x-input-error :messages="$errors->get('email')" class="mt-2" />
             </div>
-
-            <!-- Role -->
-            <div class="mt-4">
-                <label for="name">Role</label>
-                <select name="role" class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm block mt-1 w-full">
-                    <option value="">--Choose one--</option>
-                    @foreach ($roles as $role)
-                        <option value="{{ $role }}">{{ $role }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <!-- Password -->
-            <div class="mt-4">
-                <x-input-label for="password" :value="__('Password')" />
-
-                <x-text-input id="password" class="block mt-1 w-full"
-                                type="password"
-                                name="password"
-                                required autocomplete="new-password" />
-
-                <x-input-error :messages="$errors->get('password')" class="mt-2" />
-            </div>
-
-            <!-- Confirm Password -->
-            <div class="mt-4">
-                <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-                <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                                type="password"
-                                name="password_confirmation" required autocomplete="new-password" />
-
-                <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-            </div>
-
-            <div class="flex items-center justify-end mt-4">
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                    {{ __('Already registered?') }}
-                </a>
-
-                <x-primary-button class="ms-4">
-                    {{ __('Register') }}
-                </x-primary-button>
-            </div>
-        </form>
-    </div>
+            <!--/.col (right) -->
+        </div>
+        <!-- /.row -->
+    </div><!-- /.container-fluid -->
 </x-app-layout>
+<script>
+    $(function() {
+        $('#createForm [name="role"]').on('change', function(){
+            if($(this).val() == 'supplier'){
+                $('.parent-user').show();
+            } else {
+                $('.parent-user').hide();
+            }
+        })
+    });
+</script>
