@@ -28,6 +28,7 @@
                                 <label for="name">User Email</label>
                                 <input type="email" name="email" class="form-control" id="email" placeholder="User Email">
                             </div>
+                            @if (auth()->user()->role == 'admin')
                             <div class="form-group">
                                 <label for="name">Role</label>
                                 <select name="role" class="form-control">
@@ -37,6 +38,7 @@
                                     @endforeach
                                 </select>
                             </div>
+                            @endif
                             @if ($dealerList->count() > 0 && auth()->user()->role == 'admin')
                             <div class="form-group parent-user">
                                 <label for="parent_id">Parent User</label>
@@ -84,6 +86,7 @@
                 $('.parent-user').show();
             } else {
                 $('.parent-user').hide();
+                $('[name="parent_id"]').val('');
             }
         })
     });

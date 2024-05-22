@@ -34,8 +34,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
         Route::get('delete/{id}', [\App\Http\Controllers\UserController::class, 'delete'])->middleware('dealer');
         Route::get('edit/{id}', [\App\Http\Controllers\UserController::class, 'edit'])->middleware('dealer');
         // User Profile
-        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-        Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-        Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+        // Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        // Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+        Route::get('profile', [\App\Http\Controllers\UserController::class, 'profile'])->name('profile.edit');
+        Route::post('profile-update', [\App\Http\Controllers\UserController::class, 'profileUpdate']);
     });
 });

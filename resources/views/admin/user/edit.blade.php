@@ -17,7 +17,7 @@
                     @endif
                     <!-- /.card-header -->
                     <!-- form start -->
-                    <form id="quickForm" method="POST" action="{{ Url('/admin/user/update') }}">
+                    <form id="editForm" method="POST" action="{{ Url('/admin/user/update') }}">
                         @csrf
                         <input type="hidden" name="id" value="{{ $user->id }}">
                         <div class="card-body">
@@ -31,6 +31,7 @@
                                 <input type="email" name="email" class="form-control" value="{{ $user->email }}"
                                     id="email" disabled placeholder="User Email">
                             </div>
+                            @if (auth()->user()->role == 'admin')
                             <div class="form-group">
                                 <label for="name">Role</label>
                                 <select name="role" class="form-control">
@@ -42,6 +43,18 @@
                                     @endforeach
                                 </select>
                             </div>
+                            @endif
+                            @if ($dealerList->count() > 0 && auth()->user()->role == 'admin')
+                            <div class="form-group parent-user hidden">
+                                <label for="parent_id">Parent User</label>
+                                <select name="parent_id" class="form-control">
+                                    <option value="">--Choose one--</option>
+                                    @foreach ($dealerList as $dealer)
+                                        <option value="{{ $dealer->id }}" <?php if($user->parent_id == $dealer->id) echo 'selected'; ?>>{{ $dealer->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            @endif
                         </div>
                         <!-- /.card-body -->
                         <div class="card-footer">
@@ -61,3 +74,17 @@
         <!-- /.row -->
     </div><!-- /.container-fluid -->
 </x-app-layout>
+<script>
+    $(function() {
+        if($('#editForm [name="role"]').val() == 'supplier'){
+            $('.parent-user').show();
+        }
+        $('#editForm [name="role"]').on('change', function(){
+            if($(this).val() == 'supplier'){
+                $('.parent-user').show();
+            } else {
+                $('.parent-user').hide();
+            }
+        })
+    });
+</script>

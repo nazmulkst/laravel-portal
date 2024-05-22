@@ -49,6 +49,11 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        if(empty($request->role)){
+            $request->role = 'supplier';
+        }
+
+
         $role = Auth::user()->role;
         $roles = $this->getRoles($role);
 
@@ -57,14 +62,14 @@ class UserController extends Controller
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
                 'role' => ['required', 'string'],
-                'parent_id' => ['required', 'int'],
+                'parent_id' => ['required', 'integer'],
                 'password' => ['required', 'confirmed', Rules\Password::defaults()],
             ]);
         } else {
             $request->validate([
                 'name' => ['required', 'string', 'max:255'],
                 'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-                'role' => ['required', 'string'],
+                //'role' => ['required', 'string'],
                 'password' => ['required', 'confirmed', Rules\Password::defaults()],
             ]);
         }
@@ -100,24 +105,45 @@ class UserController extends Controller
     {
         $role = Auth::user()->role;
         $roles = $this->getRoles($role);
-        $user = User::select('id', 'role', 'name', 'email')->where('id', $id)->first();
-        return view('admin.user.edit', compact('user', 'roles'));
+        $user = User::select('id', 'role', 'name', 'email', 'parent_id')->where('id', $id)->first();
+        $dealerList = User::select('id', 'name')->where('role', 'dealer')->get();
+        return view('admin.user.edit', compact('user', 'dealerList', 'roles'));
     }
 
     public function update(Request $request)
     {
-        $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'role' => ['required', 'string']
-        ]);
-
+        if(empty($request->role)){
+            $request->role = 'supplier';
+        }
         $role = Auth::user()->role;
         $roles = $this->getRoles($role);
+
+        if($request->role == 'supplier' && $role == 'admin'){
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'role' => ['required', 'string'],
+                'parent_id' => ['required', 'integer']
+            ],
+            [
+                'parent_id.required' => 'The Parent User Field is required'
+            ]
+        );
+        } else {
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                // 'role' => ['required', 'string']
+            ]);
+        }
+
 
         if (in_array($request->role, $roles)) {
             $user = User::where('id', $request->id)->first();
             $user->name = $request->name;
             $user->role = $request->role;
+            if($role == 'admin'){
+                $user->parent_id = $request->role == 'supplier' ? $request->parent_id : Auth::user()->id;
+            }
+            
             $user->save();
         }
 
@@ -127,7 +153,7 @@ class UserController extends Controller
     public function profile()
     {
         $user = User::find(Auth::user()->id);
-        return view('admin.profile.profile', compact('user'));
+        return view('admin.user.profile', compact('user'));
     }
 
     public function profileUpdate(Request $request)
@@ -151,6 +177,7 @@ class UserController extends Controller
         }
         $user->save();
 
-        return back();
+        return back()->with('message', 'Profile Updated Successfully.');
+        // return back();
     }
 }
