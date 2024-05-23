@@ -7,6 +7,11 @@ use App\Models\User;
 Use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use App\Models\Fileupload;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\URL;
+use Intervention\Image\Facades\Image;
 
 class UserController extends Controller
 {
@@ -153,7 +158,8 @@ class UserController extends Controller
     public function profile()
     {
         $user = User::find(Auth::user()->id);
-        return view('admin.user.profile', compact('user'));
+        $uploadFile = Fileupload::find(Auth::user()->id);
+        return view('admin.user.profile', compact('user', 'uploadFile'));
     }
 
     public function profileUpdate(Request $request)
@@ -179,5 +185,57 @@ class UserController extends Controller
 
         return back()->with('message', 'Profile Updated Successfully.');
         // return back();
+    }
+
+    public function fileupload(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:csv,xlsx|max:2048',
+        ]);
+
+        // Store the file in storage\app\public folder
+        $file = $request->file('file');
+        $fileName = $file->getClientOriginalName();
+        $filePath = $file->store('uploads', 'public');
+
+        $fileName = time() . $file->getClientOriginalName();
+
+
+        $folder = public_path('/images/uploads/');
+
+        if (!File::exists($folder)) {
+            File::makeDirectory($folder, 0775, true, true);
+        }
+
+        $originalPath = $folder . $fileName;
+        // $returnPath = '/images/' . $date . '/' . $imageName;
+        // $ogImage =  $ogImage->save($originalPath);
+        if($file->move( $folder, $fileName)){
+            $uploadedFile = new Fileupload();
+            $uploadedFile->filename = $fileName;
+            $uploadedFile->user_id = Auth::user()->id;
+            // $uploadedFile->original_name = $file->getClientOriginalName();
+            $uploadedFile->file_path = $originalPath;
+            $uploadedFile->save();
+
+            return back()->with('message', 'File Uploaded Successfully.');
+        } else {
+            return back()->with('message', 'Something went wrong.');
+        }
+
+        // Store file information in the database
+        // $uploadedFile = new Fileupload();
+        // $uploadedFile->filename = $fileName;
+        // $uploadedFile->user_id = Auth::user()->id;
+        // // $uploadedFile->original_name = $file->getClientOriginalName();
+        // $uploadedFile->file_path = $filePath;
+        // $uploadedFile->save();
+
+        // $file = $request->file('file');
+        // $path = $file->store('uploads', 'public');
+
+        // Additional logic (e.g., storing file information in the database)
+
+        // return back()->with('message', 'File Uploaded Successfully.');
     }
 }

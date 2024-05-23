@@ -1,5 +1,5 @@
 <x-app-layout>
-<div class="container-fluid">
+<div class="container">
     <div class="row">
         <!-- left column -->
         <div class="col-md-12">
@@ -67,6 +67,7 @@
 
         </div>
         <!--/.col (right) -->
+        @include('admin.profile.partials.fileupload-form')
     </div>
     <!-- /.row -->
 </div><!-- /.container-fluid -->

@@ -39,5 +39,6 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
         // Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
         Route::get('profile', [\App\Http\Controllers\UserController::class, 'profile'])->name('profile.edit');
         Route::post('profile-update', [\App\Http\Controllers\UserController::class, 'profileUpdate']);
+        Route::post('fileupload', [\App\Http\Controllers\UserController::class, 'fileupload']);
     });
 });
