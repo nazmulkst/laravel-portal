@@ -11,10 +11,14 @@
             @csrf
             <div class="card-body">
                 <div class="form-group">
-                    <label for="file">File</label>
-                    <input type="file" name="file" class="form-control" id="file"
+                    <label for="file_upload">File</label>
+                    <input type="file" name="file_upload" class="form-control" id="file_upload"
                         placeholder="File Upload">
-                        <div></div>
+                        <?php if ($uploadFile){ ?>
+                        <div>
+                            <a href="{{ asset('files/uploads/'.$uploadFile->filename) }}">Download</a>
+                        </div>
+                        <?php } ?>
                 </div>
             </div>
             <!-- /.card-body -->

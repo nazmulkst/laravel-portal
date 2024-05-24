@@ -36,8 +36,25 @@
                                     My Profile</a></li>
                                 </ul>
                             </li>
+                            @endif
+                            @if (auth()->user()->role == 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Configuration
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a href="{{ url('admin/config/index/') }}" class="dropdown-item">
+                                    All Configuration</a></li>
+                                    <li><a href="{{ url('admin/config/edit') }}" class="dropdown-item">
+                                    Edit Configuration</a></li>
+                                </ul>
+                            </li>
+                            @endif
+                            <li class="nav-item">
+                                <a href="{{ asset('files/uploads/template.csv') }}" class="dropdown-item nav-link">
+                                        Download Template</a>
+                            </li>
                         </ul>
-                        @endif
                     </nav>
                 </div>
             </div>

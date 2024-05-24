@@ -41,4 +41,10 @@ Route::group(['prefix' => 'admin', 'middleware' => 'auth'], function(){
         Route::post('profile-update', [\App\Http\Controllers\UserController::class, 'profileUpdate']);
         Route::post('fileupload', [\App\Http\Controllers\UserController::class, 'fileupload']);
     });
+    Route::group(['prefix' => 'config'], function(){
+        // Admin Configuration
+        Route::get('index', [\App\Http\Controllers\ConfigController::class, 'index'])->middleware('admin');
+        Route::get('edit', [\App\Http\Controllers\ConfigController::class, 'edit'])->middleware('admin');
+        Route::post('store', [\App\Http\Controllers\ConfigController::class, 'update'])->middleware('admin');
+    });
 });
