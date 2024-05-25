@@ -29,7 +29,7 @@
                                 </a>
                                 <ul class="dropdown-menu">
                                     <li><a href="{{ url('admin/user/index/') }}" class="dropdown-item">
-                                    Get All User</a></li>
+                                    All User</a></li>
                                     <li><a href="{{ url('admin/user/create') }}" class="dropdown-item">
                                     Add New User</a></li>
                                     <li><a href="{{ url('admin/user/profile/') }}" class="dropdown-item">

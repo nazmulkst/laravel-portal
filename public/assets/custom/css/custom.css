@@ -1,3 +1,11 @@
-body {
-    background: yellow;
+.notificationCard {
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    border-radius: 8px;
+    padding: 8px;
+    margin: 10px;
+}
+.notificationText {
+    font-size: 16px;
+    font-weight: bold;
+    color: darkblue;
 }
