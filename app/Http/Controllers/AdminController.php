@@ -13,7 +13,9 @@ class AdminController extends Controller
             $userRole = Auth()->user()->role;
 
             if($userRole == 'admin'){
-                return view('admin.home');
+                $totalDealer = User::where('role', '=', 'dealer')->count();
+                $totalSupplier = User::where('role', '=', 'supplier')->count();
+                return view('admin.home', compact('totalDealer', 'totalSupplier'));
             } else if($userRole == 'dealer'){
                 return view('admin.homedealer');
             } else if($userRole == 'supplier'){
