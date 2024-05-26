@@ -8,13 +8,6 @@
                     <div class="card-header">
                         <h3 class="card-title">Create New User</h3>
                     </div>
-                    @if ($errors->any())
-                        <ul class="mt-3">
-                            @foreach ($errors->all() as $error)
-                                <li class="text-danger">{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    @endif
                     <!-- /.card-header -->
                     <!-- form start -->
                     <form id="createForm" method="POST" action="{{ Url('/admin/user/store') }}">
@@ -23,10 +16,16 @@
                             <div class="form-group">
                                 <label for="name">User Name</label>
                                 <input type="text" name="name" class="form-control" id="name" placeholder="User Name">
+                                @error('name')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="form-group">
                                 <label for="name">User Email</label>
                                 <input type="email" name="email" class="form-control" id="email" placeholder="User Email">
+                                @error('email')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             @if (auth()->user()->role == 'admin')
                             <div class="form-group">
@@ -37,6 +36,9 @@
                                         <option value="{{ $role }}">{{ $role }}</option>
                                     @endforeach
                                 </select>
+                                @error('role')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             @endif
                             @if ($dealerList->count() > 0 && auth()->user()->role == 'admin')
@@ -48,17 +50,26 @@
                                         <option value="{{ $dealer->id }}">{{ $dealer->name }}</option>
                                     @endforeach
                                 </select>
+                                @error('parent_id')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             @endif
                             <div class="form-group">
                                 <label for="name">Password</label>
                                 <input type="password" name="password" class="form-control" id="password"
                                     placeholder="User Password">
+                                @error('password')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                             <div class="form-group">
                                 <label for="password_confirmation">Confirm Password</label>
                                 <input type="password" name="password_confirmation" class="form-control"
                                     id="password_confirmation" placeholder="Confirm Password">
+                                @error('password_confirmation')
+                                    <div class="alert alert-danger">{{ $message }}</div>
+                                @enderror
                             </div>
                         </div>
                         <!-- /.card-body -->

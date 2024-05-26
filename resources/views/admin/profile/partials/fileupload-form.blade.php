@@ -14,6 +14,9 @@
                     <label for="file_upload">File</label>
                     <input type="file" name="file_upload" class="form-control" id="file_upload"
                         placeholder="File Upload">
+                        @error('file_upload')
+                            <div class="alert alert-danger">{{$message}}</div>
+                        @enderror
                         <?php if ($uploadFile){ ?>
                         <div>
                             <a href="{{ asset('files/uploads/'.$uploadFile->filename) }}">Download</a>

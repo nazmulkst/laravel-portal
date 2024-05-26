@@ -8,6 +8,7 @@
                         <a class="btn btn-primary float-right listbutton" href="{{Url('/admin/config/edit')}}">Edit
                             Information</a>
                     </div>
+                    @include('admin.layouts.session')
                     <div class="p-3">
                         <table id="categorylist" class="table table-bordered table-striped">
                             <thead>
