@@ -9,11 +9,11 @@
             <h3 class="card-title">Create New Information</h3>
             </div>
             @if ($errors->any())
-                <ul class="mt-3">
+                <div class="mt-3">
                     @foreach ($errors->all() as $error)
-                        <li class="text-danger">{{ $error }}</li>
+                        <div class="alert alert-danger">{{ $error }}</div>
                     @endforeach
-                </ul>
+                </div>
             @endif
             <!-- /.card-header -->
             <!-- form start -->

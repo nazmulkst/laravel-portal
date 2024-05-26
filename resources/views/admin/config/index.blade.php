@@ -1,5 +1,5 @@
 <x-app-layout>
-<div class="container-fluid listpage">
+<div class="container listpage">
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
