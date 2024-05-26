@@ -89,7 +89,8 @@ class UserController extends Controller
             ]);
         }
 
-        return redirect('/admin/user/index');
+        // return redirect('/admin/user/index');
+        return redirect('/admin/user/index')->with('message', 'User Added Successfully.');
     }
 
 
@@ -103,7 +104,7 @@ class UserController extends Controller
                     $childUser->delete();
             $user->delete();
         }
-        return redirect('/admin/user/index');
+        return redirect('/admin/user/index')->with('message', 'User Deleted Successfully.');
     }
 
     public function edit($id)
@@ -152,7 +153,8 @@ class UserController extends Controller
             $user->save();
         }
 
-        return redirect('/admin/user/index');
+        // return redirect('/admin/user/index');
+        return redirect('/admin/user/index')->with('message', 'User Updated Successfully.');
     }
 
     public function profile()

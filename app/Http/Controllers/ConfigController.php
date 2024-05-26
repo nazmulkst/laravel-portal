@@ -33,6 +33,7 @@ class ConfigController extends Controller
             $info->save();
         }
 
-        return redirect('/admin/config/index');
+        // return redirect('/admin/config/index');
+        return redirect('/admin/config/index')->with('message', 'Configuration Updated Successfuly.');
     }
 }

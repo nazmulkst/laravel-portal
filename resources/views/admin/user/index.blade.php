@@ -8,6 +8,7 @@
                         <a class="btn btn-primary float-right listbutton" href="{{ Url('/admin/user/create') }}">Add New
                             User</a>
                     </div>
+                    @include('admin.layouts.session')
                     <div class="p-3">
                         <table id="contactList" class="table table-bordered table-striped">
                             <thead>
@@ -28,7 +29,7 @@
                                     <td><?= $user->role ?></td>
                                     <td>
                                         @if (auth()->user()->role == 'admin')
-                                        <a class="btn btn-danger mt-3" href="{{ Url('/admin/user/delete', $user->id) }}"><i
+                                        <a class="btn btn-danger mt-3" onclick="return confirm('Are you sure you want to delete this item?')" href="{{ Url('/admin/user/delete', $user->id) }}"><i
                                                 class="fas fa-trash fa-fw"></i>Delete</a>
                                         @endif
                                         <a class="btn btn-info mt-3" href="{{ Url('/admin/user/edit', $user->id) }}"><i
