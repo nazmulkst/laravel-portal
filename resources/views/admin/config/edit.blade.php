@@ -11,7 +11,7 @@
             @if ($errors->any())
                 <div class="mt-3">
                     @foreach ($errors->all() as $error)
-                        <div class="alert alert-danger">{{ $error }}</div>
+                        <!-- <div class="alert alert-danger">{{ $error }}</div> -->
                     @endforeach
                 </div>
             @endif
@@ -24,6 +24,9 @@
                         <div class="form-group">
                             <label for="{{$config->cofig_key}}">{{ucwords(str_replace('_',' ',$config->config_key))}}</label>
                             <input type="text" name="{{$config->config_key}}" class="form-control" id="info_value" value="{{$config->config_value}}" />
+                            @error($config->config_key)
+                            <div class="alert alert-danger">{{$error}}</div>
+                            @enderror
                         </div>
                     @endforeach
                 </div>
