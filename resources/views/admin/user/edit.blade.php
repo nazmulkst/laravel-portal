@@ -11,7 +11,7 @@
                     @if ($errors->any())
                         <ul class="mt-3">
                             @foreach ($errors->all() as $error)
-                                <li class="text-danger">{{ $error }}</li>
+                                
                             @endforeach
                         </ul>
                     @endif
@@ -25,11 +25,17 @@
                                 <label for="name">User Name</label>
                                 <input type="text" name="name" class="form-control" value="{{ $user->name }}" id="name"
                                     placeholder="User Name">
+                                @error('name')
+                                    <div class="alert alert-danger">{{$error}}</div>
+                                @enderror
                             </div>
                             <div class="form-group">
                                 <label for="name">User Email</label>
                                 <input type="email" name="email" class="form-control" value="{{ $user->email }}"
                                     id="email" disabled placeholder="User Email">
+                                @error('email')
+                                    <div class="alert alert-danger">{{$error}}</div>
+                                @enderror
                             </div>
                             @if (auth()->user()->role == 'admin')
                             <div class="form-group">
@@ -42,6 +48,9 @@
 } ?>>{{ $role }}</option>
                                     @endforeach
                                 </select>
+                                @error('role')
+                                    <div class="alert alert-danger">{{$error}}</div>
+                                @enderror
                             </div>
                             @endif
                             @if ($dealerList->count() > 0 && auth()->user()->role == 'admin')
@@ -53,6 +62,9 @@
                                         <option value="{{ $dealer->id }}" <?php if($user->parent_id == $dealer->id) echo 'selected'; ?>>{{ $dealer->name }}</option>
                                     @endforeach
                                 </select>
+                                @error('parent_id')
+                                    <div class="alert alert-danger">{{$error}}</div>
+                                @enderror
                             </div>
                             @endif
                         </div>
