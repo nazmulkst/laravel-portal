@@ -19,7 +19,7 @@
                         <ul class="navbar navbar-expand-lg bg-body-tertiary" data-widget="treeview" role="menu" data-accordion="false">
                             @if (auth()->user()->role == 'supplier')
                             <li class="nav-item">
-                                <a href="{{ url('admin/user/profile/') }}" class="dropdown-item">
+                                <a href="{{ url('admin/user/profile/') }}" class="dropdown-item nav-link">
                                         My Profile</a>
                             </li>
                             @else
